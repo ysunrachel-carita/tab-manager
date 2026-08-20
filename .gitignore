@@ -1,0 +1,9 @@
+# Don't commit sensitive files
+*.env
+.DS_Store
+
+# OS / editor cruft
+Thumbs.db
+*.log
+.vscode/
+.idea/

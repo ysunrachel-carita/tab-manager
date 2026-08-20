@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rachel's Tab Manager</title>
+        <!-- 1. Fonts, resets, and fullscreen wallpaper engine -->
+    <link rel="stylesheet" href="css/base.css">
+    
+    <!-- 2. Independent components (Weather, Top Switcher, Buttons, Search) -->
+    <link rel="stylesheet" href="css/components.css">
+    
+    <!-- 3. Heavy data structures (Tab containers, folders, list layouts) -->
+    <link rel="stylesheet" href="css/manager-layout.css">
+    <link rel="stylesheet" href="css/manager-cards.css">
+    <link rel="stylesheet" href="css/manager-buttons.css">
+    <link rel="stylesheet" href="css/manager-tooltips.css">
+</head>
+<body>
+    <div id="background-container"></div>
+
+    <div class="content-overlay">
+    
+    <!-- Header Bar: Holds Title, Navigation Toggle, and Weather -->
+    <header class="top-navbar">
+        <div class="brand-title">Rachel's Dashboard</div>
+        
+        <!-- Toggle Controller Links -->
+        <nav class="view-toggle-bar">
+            <button id="toggle-tabs" class="toggle-btn">🌐 Open Tabs</button>
+            <button id="toggle-readinglist" class="toggle-btn">📖 Reading List</button>  
+       
+        </nav>
+
+        <!-- Top Right Corner: Weather Section -->
+        <div class="weather-container">
+            <div class="weather-top">
+                <span id="weather-icon"></span>
+                <span id="temperature"></span>
+            </div>
+            <div id="weather-location" class="small-text"></div>
+        </div>
+    </header>
+
+    <!-- Center/Main Area: Displays one container block at a time -->
+    <main class="dashboard-manager">
+        
+        <!-- View 1: Open Tabs Content (Visible by default) -->
+        <section id="tabs-view" class="manager-column hidden-view">
+            <div class="search-container">
+                <input type="text" class="search-input" id="tabs-search" placeholder="Search open tabs...">
+            </div>
+            <div id="windows-container"></div>
+        </section>
+
+        <!-- View 2: Read later Content (Hidden by default) -->
+        <section id="readinglist-view" class="manager-column hidden-view">
+            <div class="search-container">
+                <input type="text" class="search-input" id="readinglist-search" placeholder="Search reading list...">
+            </div>
+
+            <h2 class="section-title">📖 Read Later</h2>
+            <div id="readlater-container" class="list-container"></div>
+
+            <h2 class="section-title">✅ Pages Read</h2>
+            <div id="read-container" class="list-container"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Banner Area -->
+    <footer class="bottom-controls">
+        <button id="skip-background-button">🔄 Change Background</button>
+    </footer>
+
+</div>
+    <script src="js/config.js"></script>
+
+    <script src="js/window-manager.js"></script>
+
+    <script src="js/services.js"></script>
+
+    <script src="js/components.js"></script>
+
+    <script src="js/init.js"></script>
+</body>
+</html>

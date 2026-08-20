@@ -1,0 +1,259 @@
+/* --- Centered Dashboard Plate --- */
+.dashboard-manager {
+    max-width:  min(96vw, 2200px);
+    padding-bottom: 6rem;
+    margin-top: 0 auto; 
+}
+
+/* Glassmorphic Active Window Column */
+.manager-column {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 18px;
+    padding: 1.75rem;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    max-height: 78vh;
+    overflow-y: auto;
+}
+/* --- Toggle View Transitions Visibility States --- */
+.hidden-view {
+    display: none !important;
+}
+
+.active-view {
+    display: block !important;
+    animation: fadeInView 0.2s ease-out;
+}
+
+@keyframes fadeInView {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Inner Link Elements Lists --- */
+.section-title {
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    letter-spacing: .3px;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    font-size: 15px;
+    font-weight: 600;
+
+}
+
+.tab-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tab-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.05);
+    transition: .18s;
+}
+
+#windows-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
+}
+
+.window-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 10px;
+    border-radius: 14px;
+    transition: .2s ease;
+}
+
+.window-card:hover {
+    background: rgba(255,255,255,.08);
+}
+
+
+.tab-item:hover {
+    background: rgba(255,255,255,.12);
+    transform: scale(1.01);
+}
+/* Container grouping favicon and link together on the left */
+.tab-link-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+}
+
+.tab-link-group a {
+    color: rgba(255,255,255,.92);
+    text-decoration: none;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab-link-group a:hover {
+    color: white;
+}
+
+.tab-favicon {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background: rgba(255,255,255,.08);
+    padding: 2px;
+}
+
+/* button container */
+
+.tab-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+
+.tab-item:hover .tab-actions {
+    opacity: 1;
+}
+
+
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-bottom: 2rem;
+}
+
+/* ==========================================================
+   Action Buttons (Bookmark • Read Later • Close)
+   ========================================================== */
+
+.bookmark-btn,
+.readinglist-btn,
+.close-tab-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+
+    transition: all .2s ease;
+}
+
+/* ---------------- Close ---------------- */
+
+.close-tab-btn {
+    background: rgba(255, 182, 193, 0.18);
+    color: #ff8fa3;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.close-tab-btn:hover {
+    background: #ff8fa3;
+    color: white;
+    transform: scale(1.12);
+    box-shadow: 0 4px 12px rgba(255,143,163,.35);
+}
+
+.close-tab-btn:active {
+    transform: scale(.95);
+}
+
+/* ---------------- Bookmark ---------------- */
+
+.bookmark-btn {
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd166;
+
+    font-size: 13px;
+}
+
+.bookmark-btn:hover {
+    background: #ffd166;
+    color: #3b3b3b;
+    transform: scale(1.15);
+    box-shadow: 0 4px 10px rgba(255,209,102,.35);
+}
+/* ---------------- Read Later ---------------- */
+
+.readinglist-btn {
+    background: rgba(181, 226, 250, 0.2);
+    border: 1px solid rgba(181, 226, 250, 0.4);
+    color: #b5e2fa;
+
+    font-size: 13px;
+}
+
+.readinglist-btn:hover {
+    background: rgba(181, 226, 250, 0.8);
+    color: white;
+    transform: translateY(-2px) scale(1.1);
+    box-shadow: 0 4px 10px rgba(181,226,250,.35);
+}
+
+/* ==========================================================
+   Tooltips
+   ========================================================== */
+
+.bookmark-btn::after,
+.readinglist-btn::after,
+.close-tab-btn::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 6px 10px;
+    border-radius: 8px;
+
+    background: rgba(30,30,30,.9);
+    color: white;
+
+    font-size: 10px;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .2s ease, visibility .2s ease;
+
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.bookmark-btn:hover::after,
+.readinglist-btn:hover::after,
+.close-tab-btn:hover::after {
+    opacity: 1;
+    visibility: visible;
+}

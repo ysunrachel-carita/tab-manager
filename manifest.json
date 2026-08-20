@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Manager",
+  "version": "1.0.0",
+  "description": "A visual tab manager for Chrome",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "tabs",
+    "favicon", 
+    "readingList"
+  ],
+
+    "background": {
+    "service_worker": "background.js"
+  },
+  "action": {}
+}

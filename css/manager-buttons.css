@@ -1,0 +1,122 @@
+/* ==========================================================
+   Action Area
+   ========================================================== */
+
+.tab-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    flex-shrink: 0;
+    opacity: 0.88;
+    transition: opacity .15s ease;
+}
+
+.tab-item:hover .tab-actions {
+    opacity: 1;
+}
+
+
+/* ==========================================================
+   Shared Button Styles
+   ========================================================== */
+
+.bookmark-btn,
+.readinglist-btn,
+.close-tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+
+    transition: all .2s ease;
+}
+
+
+/* ==========================================================
+   Close Button
+   ========================================================== */
+
+.close-tab-btn {
+    background: rgba(255,182,193,.18);
+    color: #ff8fa3;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.close-tab-btn:hover {
+    background: #ff8fa3;
+    color: white;
+
+    transform: scale(1.12);
+
+    box-shadow: 0 4px 12px rgba(255,143,163,.35);
+}
+
+.close-tab-btn:active {
+    transform: scale(.95);
+}
+
+
+/* ==========================================================
+   Bookmark Button
+   ========================================================== */
+
+.bookmark-btn {
+    background: rgba(255,215,0,.15);
+    color: #ffd166;
+
+    font-size: 13px;
+}
+
+.bookmark-btn:hover {
+    background: #ffd166;
+    color: #3b3b3b;
+
+    transform: scale(1.15);
+
+    box-shadow: 0 4px 10px rgba(255,209,102,.35);
+}
+
+
+/* ==========================================================
+   Reading List Button
+   ========================================================== */
+
+.readinglist-btn {
+    background: rgba(181,226,250,.2);
+
+    border: 1px solid rgba(181,226,250,.4);
+
+    color: #b5e2fa;
+
+    font-size: 13px;
+}
+
+.readinglist-btn:hover {
+    background: rgba(181,226,250,.8);
+    color: white;
+
+    transform: translateY(-2px) scale(1.1);
+
+    box-shadow: 0 4px 10px rgba(181,226,250,.35);
+}
+button:disabled {
+    opacity: 1;          /* Don't fade */
+    cursor: default;
+}
+.bookmark-btn:disabled,
+.readinglist-btn:disabled {
+    color: #f5c542;      /* or whatever accent colour you use */
+    opacity: 1;
+}

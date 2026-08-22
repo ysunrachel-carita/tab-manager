@@ -15,6 +15,7 @@ const readinglistSearchInput = document.getElementById("readinglist-search");
 const windowsContainer = document.getElementById("windows-container");
 const readlaterContainer = document.getElementById("readlater-container");
 const readContainer = document.getElementById("read-container");
+const brandTitle = document.querySelector(".brand-title");
 
 
 //translate weather code to text 

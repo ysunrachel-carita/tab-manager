@@ -3,6 +3,7 @@ setBackgroundPhoto();
 renderTabs();
 renderReadingList();
 getLocationAndWeather();
+applyUserName();
 
 document.addEventListener("visibilitychange", async () => {
 

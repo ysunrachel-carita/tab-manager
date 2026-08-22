@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rachel's Tab Manager</title>
+    <title>Vista</title>
         <!-- 1. Fonts, resets, and fullscreen wallpaper engine -->
     <link rel="stylesheet" href="css/base.css">
     
@@ -23,11 +23,11 @@
     
     <!-- Header Bar: Holds Title, Navigation Toggle, and Weather -->
     <header class="top-navbar">
-        <div class="brand-title">Rachel's Dashboard</div>
+        <div class="brand-title">My Dashboard</div>
         
         <!-- Toggle Controller Links -->
         <nav class="view-toggle-bar">
-            <button id="toggle-tabs" class="toggle-btn">🌐 Open Tabs</button>
+            <button id="toggle-tabs" class="toggle-btn active">🌐 Open Tabs</button>
             <button id="toggle-readinglist" class="toggle-btn">📖 Reading List</button>  
        
         </nav>
@@ -46,7 +46,7 @@
     <main class="dashboard-manager">
         
         <!-- View 1: Open Tabs Content (Visible by default) -->
-        <section id="tabs-view" class="manager-column hidden-view">
+        <section id="tabs-view" class="manager-column active-view">
             <div class="search-container">
                 <input type="text" class="search-input" id="tabs-search" placeholder="Search open tabs...">
             </div>

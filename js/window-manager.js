@@ -23,3 +23,12 @@ async function moveTabToWindow(tabId, windowId){
 
     }
 }
+
+async function moveTabToNewWindow(tabId) {
+    try {
+        await chrome.windows.create({ tabId });
+        console.log(`Moved tab ${tabId} to a new window`);
+    } catch (error) {
+        console.error("Failed to move tab to new window:", error);
+    }
+}

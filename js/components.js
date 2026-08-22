@@ -56,3 +56,36 @@ tabSearchInput.addEventListener("input", () => {
 readinglistSearchInput.addEventListener("input", () => {
     filterListItems(readinglistView, readinglistSearchInput.value);
 });
+
+windowsContainer.addEventListener("dragover", (e) => {
+    if (e.target.closest(".window-card")) {
+        windowsContainer.classList.remove("drag-over");
+        return;
+    }
+    e.preventDefault();
+    windowsContainer.classList.add("drag-over");
+});
+windowsContainer.addEventListener("dragleave", (e) => {
+    if (!windowsContainer.contains(e.relatedTarget)) {
+        windowsContainer.classList.remove("drag-over");
+    }
+});
+windowsContainer.addEventListener("drop", async (e) => {
+    windowsContainer.classList.remove("drag-over");
+    if (e.target.closest(".window-card")) return;
+    e.preventDefault();
+    const tabId = e.dataTransfer.getData("tabId");
+    if (!tabId) return;
+    await moveTabToNewWindow(Number(tabId));
+    await renderTabs();
+});
+
+brandTitle.title = "Click to personalize";
+brandTitle.style.cursor = "pointer";
+brandTitle.addEventListener("click", async () => {
+    const { userName } = await chrome.storage.local.get("userName");
+    const input = prompt("Enter your name (leave blank to reset):", userName || "");
+    if (input !== null) {
+        await setUserName(input);
+    }
+});

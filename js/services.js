@@ -529,4 +529,20 @@ async function renderBookmark() {
 
 }
 
+async function applyUserName() {
+    const { userName } = await chrome.storage.local.get("userName");
+    brandTitle.textContent = userName ? `${userName}'s Dashboard` : "My Dashboard";
+    document.title = userName ? `${userName} · Vista` : "Vista";
+}
+
+async function setUserName(name) {
+    const trimmed = (name || "").trim();
+    if (trimmed) {
+        await chrome.storage.local.set({ userName: trimmed });
+    } else {
+        await chrome.storage.local.remove("userName");
+    }
+    await applyUserName();
+}
+
 
